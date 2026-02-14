@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>HMS - Django</title>
+
+  <style type="text/css">
+    body {
+      background-color: white;
+      color: #8B0000;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      margin: 0;
+      padding: 0;
+      text-shadow: 0 0 1px #660000;
+    }
+
+    a:link {
+      text-decoration: none;
+      color: #8B0000;
+      font-weight: bold;
+    }
+
+    a:hover {
+      color: #a52a2a;
+      text-decoration: underline;
+    }
+
+    .note {
+      text-align: center;
+      height: 60px;
+      background: #8B0000;
+      color: white;
+      font-size: 24px;
+      line-height: 60px;
+      font-weight: bolder;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px 2px #440000;
+      border-radius: 0.5rem;
+    }
+
+    .form-content {
+      padding: 5%;
+      border: 1px solid #8B0000;
+      margin-bottom: 2%;
+      border-radius: 0.5rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .form-control {
+      border-radius: 0.5rem;
+      border: 1px solid #8B0000;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      color: #8B0000;
+      width: 100%;
+      box-sizing: border-box;
+      text-shadow: 0 0 1px #660000;
+    }
+
+    .btnSubmit {
+      border: none;
+      border-radius: 0.5rem;
+      padding: 10px 20px;
+      width: 25%;
+      cursor: pointer;
+      background: #8B0000;
+      color: white;
+      font-weight: bolder;
+      font-size: 1.1rem;
+      margin-top: 10px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      text-shadow: 1px 1px 2px #440000;
+      transition: background-color 0.3s ease;
+    }
+
+    .btnSubmit:hover {
+      background: #a52a2a;
+    }
+
+    .text-center {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #8B0000;
+      text-shadow: 0 0 1px #660000;
+    }
+
+    .container.register-form {
+      padding-top: 30px;
+      padding-bottom: 30px;
+    }
+
+    .row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .col-md-6 {
+      flex: 1 1 45%;
+      min-width: 200px;
+    }
+  </style>
+</head>
+
+<body>
+  {% include "hospital/navbar.html" %}
+  <br /><br /><br /><br />
+
+  <!--- login page for patient by admin(sumit)  ----------->
+  <form method="post">
+    {% csrf_token %}
+    <div class="container register-form">
+      <div class="form">
+        <div class="note">
+          <p>Patient Login Page</p>
+        </div>
+
+        <div class="form-content">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field form.username class="form-control" placeholder="Username" %}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field form.password class="form-control" placeholder="Password" %}
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btnSubmit">Login</button>
+
+          <div class="text-center">
+            Do not have account? <a href="patientsignup">Signup here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <br /><br /><br />
+
+  {% include "hospital/footer.html" %}
+</body>
+
+</html>
+

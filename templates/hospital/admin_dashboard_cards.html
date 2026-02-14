@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Dashboard Summary</title>
+
+  <!-- Bootstrap CSS -->
+  <link
+    rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+  />
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+  />
+
+  <style>
+    body {
+      background-color: #f5f7fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 20px;
+    }
+
+    .market-updates {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .market-update-gd {
+      flex: 1 1 30%;
+      min-width: 280px;
+    }
+
+    .market-update-block {
+      padding: 2rem;
+      border-radius: 12px;
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Colored blocks */
+    .clr-block-1 {
+      background: #f44336;
+    }
+
+    .clr-block-2 {
+      background: #fc8213;
+    }
+
+    .clr-block-3 {
+      background: #3f51b5;
+    }
+
+    /* Hover effect */
+    .market-update-block:hover {
+      background: #3c3c3c;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+    }
+
+    .market-update-left {
+      flex: 3;
+    }
+
+    .market-update-left h3 {
+      font-size: 2.8rem;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+      font-family: 'Carrois Gothic', sans-serif;
+    }
+
+    .market-update-left h4 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      font-family: 'Carrois Gothic', sans-serif;
+    }
+
+    .market-update-left p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .market-update-right {
+      flex: 1;
+      text-align: center;
+    }
+
+    .market-update-right i {
+      font-size: 4.5rem;
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      color: inherit;
+      border-radius: 50%;
+      line-height: 80px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      transition: color 0.3s ease;
+      display: inline-block;
+    }
+
+    /* Specific icon colors */
+    .clr-block-1 .market-update-right i {
+      color: #f44336;
+    }
+
+    .clr-block-2 .market-update-right i {
+      color: #fc8213;
+    }
+
+    .clr-block-3 .market-update-right i {
+      color: #3f51b5;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .market-updates {
+        flex-direction: column;
+      }
+
+      .market-update-gd {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="market-updates">
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-1">
+        <div class="market-update-left">
+          <h3>{{doctorcount}}</h3>
+          <h4>Total Doctor</h4>
+          <p>Approval Required: {{pendingdoctorcount}}</p>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-user-md"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-2">
+        <div class="market-update-left">
+          <h3>{{patientcount}}</h3>
+          <h4>Total Patient</h4>
+          <p>Wants to Admit: {{pendingpatientcount}}</p>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-user-o"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-3">
+        <div class="market-update-left">
+          <h3>{{appointmentcount}}</h3>
+          <h4>Total Appointment</h4>
+          <p>Approve Appointments: {{pendingappointmentcount}}</p>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-calendar"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS dependencies -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+
+</html>

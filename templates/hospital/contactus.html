@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>HMS - Django</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #fcebea;
+      color: #212121;
+    }
+
+    .feedback-container {
+      max-width: 750px;
+      margin: 60px auto;
+      padding: 40px;
+      background-color: #fff5f5;
+      border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(183, 28, 28, 0.2);
+    }
+
+    .feedback-container h3.alert {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #b71c1c;
+      background-color: #fdecea;
+      border: none;
+    }
+
+    .form-group {
+      font-size: 16px;
+    }
+
+    .form-group label,
+    .form-group input,
+    .form-group textarea {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 500;
+    }
+
+    .form-group input[type="submit"] {
+      background-color: #b71c1c;
+      border: none;
+      color: #fff;
+      padding: 10px 30px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      border-radius: 5px;
+      transition: background-color 0.3s ease;
+    }
+
+    .form-group input[type="submit"]:hover {
+      background-color: #880e0e;
+    }
+
+    form h3 {
+      text-align: left;
+      font-weight: 600;
+      font-size: 18px;
+      font-family: 'Open Sans', sans-serif;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+  {% include "hospital/navbar.html" %}
+
+  <div class="feedback-container">
+    <h3 class="alert alert-success">Send Us Your Valuable Feedback!</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+      <div class="form-group">
+        <h3>{{ form.as_p }}</h3>
+        <br>
+        <input type="submit" value="Send Message" class="btn btn-primary btn-lg">
+      </div>
+    </form>
+  </div>
+
+  {% include "hospital/footer.html" %}
+</body>
+
+</html>
+
+

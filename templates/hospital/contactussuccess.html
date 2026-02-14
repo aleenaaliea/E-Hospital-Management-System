@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>HMS - Django</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <style>
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #fcebea;
+      color: #212121;
+    }
+
+    .jumbotron {
+      margin-top: 60px;
+      padding: 40px;
+      background-color: #ffebee;
+      border-left: 8px solid #b71c1c;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .jumbotron h1 {
+      font-family: 'Montserrat', sans-serif;
+      color: #b71c1c;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      background-color: #b71c1c;
+      border: none;
+      font-weight: bold;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .btn-primary:hover {
+      background-color: #880e0e;
+    }
+  </style>
+</head>
+
+<body>
+
+  {% include "hospital/navbar.html" %}
+  <div class="container">
+    <div class="jumbotron">
+      <h1 class="display-4">Your message was sent successfully!</h1>
+      <p class="lead">We will respond to your feedback soon.</p>
+      <hr class="my-4">
+      <p>Explore more features of the website below:</p>
+      <a class="btn btn-primary btn-lg" href="/" role="button">HOME</a>
+    </div>
+  </div>
+  {% include "hospital/footer.html" %}
+
+</body>
+
+</html>
+

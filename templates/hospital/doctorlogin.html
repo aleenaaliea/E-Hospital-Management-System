@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>HMS - Django</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather&family=Open+Sans&display=swap" rel="stylesheet" />
+
+  <style type="text/css">
+    body {
+      color: #4b0000; /* very dark red */
+      background-color: #f8e8e8; /* very light pinkish */
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    a:link,
+    a:visited {
+      text-decoration: none;
+      color: #7a0000; /* dark red */
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: #4b0000;
+    }
+
+    .note {
+      text-align: center;
+      height: 80px;
+      background: linear-gradient(90deg, #7a0000, #4b0000);
+      color: #fff;
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      line-height: 80px;
+      font-size: 1.6rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(122, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    .form-content {
+      padding: 5%;
+      border: 1px solid #cca3a3;
+      background-color: #fff0f0;
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(75, 0, 0, 0.1);
+    }
+
+    .form-control {
+      border-radius: 1.5rem;
+      border: 1px solid #7a0000;
+      padding: 10px 15px;
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 600;
+      color: #4b0000;
+      margin-bottom: 15px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .form-control::placeholder {
+      color: #7a000099;
+      font-style: italic;
+    }
+
+    .btnSubmit {
+      border: none;
+      border-radius: 1.5rem;
+      padding: 12px 0;
+      width: 30%;
+      cursor: pointer;
+      background: linear-gradient(90deg, #4b0000, #7a0000);
+      color: #fff;
+      font-weight: 700;
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 15px rgba(122, 0, 0, 0.5);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btnSubmit:hover {
+      background: linear-gradient(90deg, #7a0000, #4b0000);
+      box-shadow: 0 6px 20px rgba(75, 0, 0, 0.75);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .text-center {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .form-content {
+        padding: 8%;
+      }
+
+      .btnSubmit {
+        width: 50%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "hospital/navbar.html" %}
+  <br /><br /><br /><br />
+
+  <!--- login page for doctor by admin --->
+  <form method="post">
+    {% csrf_token %}
+    <div class="container register-form">
+      <div class="form">
+        <div class="note">
+          <p>Doctor Login Page</p>
+        </div>
+
+        <div class="form-content">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field form.username class="form-control" placeholder="Username" %}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field form.password class="form-control" placeholder="Password" %}
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btnSubmit">Login</button>
+          <div class="text-center">Do not have account? <a href="doctorsignup">Signup here</a></div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <br /><br /><br />
+
+  {% include "hospital/footer.html" %}
+</body>
+
+</html>
+
+

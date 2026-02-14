@@ -1,0 +1,20 @@
+{% extends 'hospital/homebase.html' %}
+
+{% block content %}
+
+<br />
+<br />
+
+<div class="jumbotron" style="margin-bottom:0px; background-color: white; color: #8B0000; font-family: Georgia, serif; font-weight: bold; text-align: center; padding: 2rem; border-radius: 0.5rem; box-shadow: 0 0 10px rgba(139, 0, 0, 0.2);">
+  <h1 class="display-4" style="font-weight: bolder; text-shadow: 1px 1px 2px #660000;">Hey, Patient</h1>
+  <p class="lead" style="font-size: 1.25rem; text-shadow: 0 0 1px #660000;">E-Hospital at Your Service.</p>
+  <hr class="my-4" style="border-top: 2px solid #8B0000;" />
+
+  <p class="lead">
+    <a class="btn btn-danger btn-lg" href="/patientsignup" role="button" style="background-color: #8B0000; border-color: #8B0000; font-weight: bolder; font-family: Georgia, serif; text-shadow: 1px 1px 2px #440000;">Register Your Account</a>
+    <a class="btn btn-success btn-lg" href="/patientlogin" role="button" style="background-color: #8B0000; border-color: #8B0000; font-weight: bolder; font-family: Georgia, serif; text-shadow: 1px 1px 2px #440000; margin-left: 10px;">Login</a>
+  </p>
+</div>
+
+{% endblock content %}
+

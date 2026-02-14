@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>HMS - Django</title>
+
+  <style media="screen">
+    body {
+      background-color: white;
+      color: #8B0000;
+      font-family: Georgia, serif;
+      font-weight: bold;
+      margin: 0;
+      padding: 0;
+      text-shadow: 0 0 1px #660000;
+    }
+
+    .jumbotron {
+      margin-top: 0;
+      margin-bottom: 0;
+      background-color: white;
+      color: #8B0000;
+      padding: 2rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 10px rgba(139, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    .jumbotron h1 {
+      font-weight: bolder;
+      text-shadow: 1px 1px 2px #660000;
+    }
+
+    .jumbotron p.lead {
+      font-size: 1.25rem;
+      text-shadow: 0 0 1px #660000;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    hr.my-4 {
+      border-top: 2px solid #8B0000;
+      margin: 1.5rem 0;
+    }
+
+    .btnLogout {
+      background-color: #8B0000;
+      border: none;
+      border-radius: 0.5rem;
+      padding: 10px 30px;
+      color: white;
+      font-weight: bolder;
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      cursor: pointer;
+      text-shadow: 1px 1px 2px #440000;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+
+    .btnLogout:hover {
+      background-color: #660000;
+    }
+
+    .alert {
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  {% include "hospital/navbar.html" %}
+  <br />
+  <br />
+
+  <div class="jumbotron">
+    <h1 class="display-4">Hello {{ request.user.first_name }}</h1>
+    <p class="lead">
+      Account approval is pending.
+      <br /><br />
+      We're reviewing your details to ensure everything is in order.
+      <br /><br />
+      Thank you for your patience—approval will come shortly!
+    </p>
+    <hr class="my-4" />
+    <p>Come back shortly for status</p>
+    <p class="lead">
+      <a href="/logout" role="button" class="btnLogout">Logout For Now</a>
+    </p>
+  </div>
+
+  {% include "hospital/footer.html" %}
+</body>
+
+</html>
+

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+{% load widget_tweaks %}
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>HMS - Django</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather&family=Open+Sans&display=swap" rel="stylesheet" />
+
+  <style type="text/css">
+    body {
+      color: #6B0F1A; /* dark red */
+      background-color: #F7EBEB; /* soft pink */
+      font-family: 'Open Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    a:link,
+    a:visited {
+      text-decoration: none;
+      color: #C21B39; /* accent red */
+    }
+
+    a:hover {
+      color: #6B0F1A;
+    }
+
+    .note {
+      font-family: 'Merriweather', serif;
+      text-align: center;
+      height: 80px;
+      background: linear-gradient(90deg, #6B0F1A, #C21B39);
+      color: #fff;
+      font-weight: 700;
+      line-height: 80px;
+      font-size: 1.6rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(107, 15, 26, 0.4);
+    }
+
+    .form-content {
+      padding: 5%;
+      border: 1px solid #d1c4c4;
+      margin: 0 auto 30px auto;
+      background-color: #fff0f1;
+      border-radius: 10px;
+      max-width: 900px;
+      box-shadow: 0 4px 8px rgba(194, 27, 57, 0.15);
+    }
+
+    .form-control {
+      border-radius: 1.5rem;
+      border: 1px solid #C21B39;
+      font-family: 'Open Sans', sans-serif;
+      color: #6B0F1A;
+      padding: 10px 15px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .form-control::placeholder {
+      color: #C21B3999;
+      font-style: italic;
+    }
+
+    .btnSubmit {
+      border: none;
+      border-radius: 1.5rem;
+      padding: 12px 0;
+      width: 25%;
+      cursor: pointer;
+      background: linear-gradient(90deg, #C21B39, #6B0F1A);
+      color: #fff;
+      font-weight: 700;
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 15px rgba(194, 27, 57, 0.5);
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btnSubmit:hover {
+      background: linear-gradient(90deg, #6B0F1A, #C21B39);
+      box-shadow: 0 6px 20px rgba(107, 15, 26, 0.75);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .text-center {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .form-content {
+        padding: 8%;
+      }
+
+      .btnSubmit {
+        width: 50%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  {% include "hospital/navbar.html" %}
+  <br /><br /><br /><br />
+
+  <!-- Signup page for doctor by admin -->
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="container register-form">
+      <div class="form">
+        <div class="note">
+          <p>Register In Hospital</p>
+        </div>
+
+        <div class="form-content">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field userForm.first_name class="form-control" placeholder="First Name" %}
+              </div>
+              <div class="form-group">
+                {% render_field userForm.username class="form-control" placeholder="Username" %}
+              </div>
+              <div class="form-group">
+                {% render_field doctorForm.department class="form-control" placeholder="Department" %}
+              </div>
+              <div class="form-group">
+                {% render_field doctorForm.address class="form-control" placeholder="Address" %}
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group">
+                {% render_field userForm.last_name class="form-control" placeholder="Last Name" %}
+              </div>
+              <div class="form-group">
+                {% render_field userForm.password class="form-control" placeholder="Password" %}
+              </div>
+              <div class="form-group">
+                {% render_field doctorForm.mobile class="form-control" placeholder="Contact" %}
+              </div>
+              <div class="form-group">
+                {% render_field doctorForm.profile_pic required="required" class="form-control" placeholder="Profile Picture" %}
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btnSubmit">Register</button>
+          <div class="text-center">
+            Already have an account? <a href="doctorlogin">Login here</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  {% include "hospital/footer.html" %}
+</body>
+
+</html>
+
+
+

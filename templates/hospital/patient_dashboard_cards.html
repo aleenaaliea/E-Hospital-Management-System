@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <title>Doctor Info Dashboard</title>
+
+  <style>
+    body {
+      background-color: #1a1a1a;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    .market-updates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .market-update-gd {
+      flex: 1 1 300px;
+      max-width: 320px;
+    }
+
+    .market-update-block {
+      background: #333;
+      padding: 1em;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s ease;
+    }
+
+    .market-update-block:hover {
+      background: #444;
+    }
+
+    .market-update-left h3 {
+      margin: 0;
+      font-size: 1.2em;
+      color: #fff;
+    }
+
+    .market-update-left h4 {
+      margin: 0.2em 0 0;
+      font-size: 0.95em;
+      color: #ccc;
+    }
+
+    .market-update-right i.fa {
+      font-size: 1.8em;
+      width: 50px;
+      height: 50px;
+      line-height: 50px;
+      background: #fff;
+      color: #333;
+      border-radius: 50%;
+      text-align: center;
+    }
+
+    .clr-block-1 {
+      background: #c0392b;
+    }
+
+    .clr-block-2 {
+      background: #27ae60;
+    }
+
+    .clr-block-3 {
+      background: #2980b9;
+    }
+
+    .clr-block-1:hover,
+    .clr-block-2:hover,
+    .clr-block-3:hover {
+      background: #3c3c3c !important;
+    }
+
+    @media screen and (max-width: 768px) {
+      .market-updates {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+      }
+
+      .market-update-gd {
+        max-width: 90%;
+      }
+
+      .market-update-right i.fa {
+        font-size: 1.5em;
+        width: 45px;
+        height: 45px;
+        line-height: 45px;
+      }
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+
+  <div class="market-updates">
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-1">
+        <div class="market-update-left">
+          <h3>{{doctorName}}</h3>
+          <h4>Doctor Name</h4>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-user-o"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-2">
+        <div class="market-update-left">
+          <h3>{{symptoms}}</h3>
+          <h4>Symptoms</h4>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-info-circle"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-3">
+        <div class="market-update-left">
+          <h3>{{doctorMobile}}</h3>
+          <h4>Doctor Contact</h4>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-mobile"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="market-updates">
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-1">
+        <div class="market-update-left">
+          <h3>{{doctorAddress}}</h3>
+          <h4>Doctor Address</h4>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-map-marker"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-2">
+        <div class="market-update-left">
+          <h3>{{doctorDepartment}}</h3>
+          <h4>Doctor Department</h4>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-list-alt"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-update-gd">
+      <div class="market-update-block clr-block-3">
+        <div class="market-update-left">
+          <h3>{{admitDate}}</h3>
+          <h4>Admit Date</h4>
+        </div>
+        <div class="market-update-right">
+          <i class="fa fa-calendar-o"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
+

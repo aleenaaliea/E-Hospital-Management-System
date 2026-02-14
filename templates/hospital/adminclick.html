@@ -1,0 +1,45 @@
+{% extends 'hospital/homebase.html' %}
+
+{% block content %}
+
+<br><br>
+
+<div class="jumbotron text-center" 
+     style="margin-bottom:0; 
+            background: linear-gradient(135deg, #4b0000, #000000); /* dark red to black */
+            color: #fff; 
+            border-radius: 15px; 
+            box-shadow: 0 8px 25px rgba(75, 0, 0, 0.8); 
+            font-family: 'Lato', sans-serif;">
+
+  <h1 class="display-4" 
+      style="font-family: 'Playfair Display', serif; 
+             font-weight: 700; 
+             margin-bottom: 0.5rem;">
+    Hey, Admin
+  </h1>
+
+  <p class="lead" style="font-family: 'Lato', sans-serif; font-weight: 400; font-size: 1.25rem;">
+    Welcome to E Hospital .
+  </p>
+
+  <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.2);" />
+
+  <p class="lead">
+    <a class="btn btn-danger btn-lg mr-3" href="/adminsignup" role="button" 
+       style="background-color: #6e0000; border-color: #3b0000; font-weight: 700; box-shadow: 0 4px 12px rgba(110, 0, 0, 0.7);">
+      Sign Up
+    </a>
+
+    <a class="btn btn-dark btn-lg" href="/adminlogin" role="button" 
+       style="background-color: #121212; border-color: #000; font-weight: 700; box-shadow: 0 4px 12px rgba(18, 18, 18, 0.8);">
+      Login
+    </a>
+  </p>
+</div>
+
+<!-- Add Google Fonts link in your base template <head> for these fonts -->
+
+{% endblock content %}
+
+

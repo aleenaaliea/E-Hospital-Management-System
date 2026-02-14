@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>Hospital Management</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+  <!-- jQuery and Bootstrap JS -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+  <style>
+    /* Reset margin */
+    .bs-example {
+      margin: 0;
+    }
+
+    /* Professional hospital navbar */
+.navbar-custom {
+  background-color: #0d6efd;   /* Clean medical blue */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+    /* Brand style */
+    .navbar-brand {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff !important;
+      letter-spacing: 1.2px;
+      text-shadow: 1px 1px 4px rgba(242, 181, 160, 0.7);
+      transition: color 0.3s ease;
+    }
+
+    .navbar-brand:hover {
+      color: #ff7f50 !important; /* brighter coral on hover */
+      text-shadow: 1px 1px 6px rgba(255, 127, 80, 0.9);
+    }
+
+    /* Nav links */
+    .navbar-nav .nav-link {
+      color: #ffffff;
+     font-weight: 600;
+      margin-right: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #cfe2ff;   /* Light blue hover */
+      text-shadow: 0 0 5px #f2b5a0;
+    }
+
+    /* Navbar toggler */
+    .navbar-toggler {
+      border-color: #f2b5a0;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' " +
+        "xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(242, 181, 160, 0.7)' " +
+        "stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* Responsive spacing */
+    @media (max-width: 767px) {
+      .navbar-nav .nav-link {
+        margin-right: 0;
+        padding: 8px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bs-example">
+    <nav class="navbar navbar-expand-md navbar-custom fixed-top">
+      <a href="/" class="navbar-brand">E Hospital</a>
+      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+        <div class="navbar-nav">
+          <!-- Left side empty if needed -->
+        </div>
+
+        <div class="navbar-nav">
+          <a href="/adminclick" class="nav-item nav-link">Admin</a>
+          <a href="/doctorclick" class="nav-item nav-link">Doctor</a>
+          <a href="/patientclick" class="nav-item nav-link">Patient</a>
+          <a href="/contactus" class="nav-item nav-link">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</body>
+
+</html>
+
